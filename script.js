@@ -11,6 +11,15 @@ function calculateAge() {
     const birthDate = new Date(year, month - 1, day);
     const today = new Date();
 
+    // new Date() silently rolls over impossible dates (e.g. 31 Feb), so check them
+    const isRealDate = birthDate.getFullYear() === Number(year) &&
+        birthDate.getMonth() === month - 1 &&
+        birthDate.getDate() === Number(day);
+    if (!isRealDate || birthDate > today) {
+        alert("Please enter a valid date.");
+        return;
+    }
+
     let ageYears = today.getFullYear() - birthDate.getFullYear();
     let ageMonths = today.getMonth() - birthDate.getMonth();
     let ageDays = today.getDate() - birthDate.getDate();
